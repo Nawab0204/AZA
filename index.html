@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZA Kitchen & Bedroom Wardrobes | Luxury Interiors Birmingham</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --charcoal: #121212;
+            --gold: #d4af37;
+            --beige: #f9f9f7;
+            --wood: #5d4037;
+        }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--beige); color: var(--charcoal); scroll-behavior: smooth; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        /* Fixed Hero Background */
+        .hero-section { 
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1600585154526-990dcea4db0d?auto=format&fit=crop&q=80&w=2000'); 
+            background-size: cover; 
+            background-position: center;
+            background-attachment: fixed;
+            height: 90vh;
+        }
+        
+        .nav-link { position: relative; transition: color 0.3s; cursor: pointer; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: var(--gold); transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        
+        .card-hover { transition: all 0.4s ease; }
+        .card-hover:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); border-color: var(--gold); }
+        
+        .image-zoom { overflow: hidden; border-radius: 4px; }
+        .image-zoom img { transition: transform 0.6s ease; width: 100%; height: 100%; object-fit: cover; }
+        .image-zoom:hover img { transform: scale(1.08); }
+
+        .sticky-nav { backdrop-filter: blur(15px); background-color: rgba(18, 18, 18, 0.98); }
+        
+        .page-section { display: none; animation: fadeIn 0.6s ease-out forwards; }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .credit-link { color: var(--gold); text-decoration: none; font-weight: 600; transition: all 0.3s; }
+        .credit-link:hover { color: white; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 sticky-nav text-white py-5 px-6 md:px-12 flex justify-between items-center border-b border-white/5">
+        <div class="flex items-center gap-4 cursor-pointer" onclick="showPage('home')">
+            <div class="bg-[#d4af37] p-2 rounded">
+                <i data-lucide="door-closed" class="w-6 h-6 text-black"></i>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-3xl font-black tracking-tighter leading-none italic uppercase">AZA</span>
+                <span class="text-[9px] uppercase tracking-[0.3em] text-[#d4af37] font-bold">Kitchen & Wardrobes</span>
+            </div>
+        </div>
+        
+        <div class="hidden md:flex gap-10 text-[11px] uppercase tracking-[0.2em] font-bold">
+            <a onclick="showPage('home')" class="nav-link">Home</a>
+            <a onclick="showPage('about')" class="nav-link">About Us</a>
+            <a onclick="showPage('services')" class="nav-link">Services</a>
+            <a onclick="showPage('portfolio')" class="nav-link">Portfolio</a>
+            <a onclick="showPage('reviews')" class="nav-link">Client Reviews</a>
+            <a onclick="showPage('contact')" class="nav-link">Contact</a>
+        </div>
+
+        <div class="hidden md:block">
+            <a href="tel:07883758995" class="border border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37] hover:text-black transition-all px-6 py-2 text-xs font-bold uppercase tracking-widest">Book Survey</a>
+        </div>
+
+        <button class="md:hidden text-[#d4af37]" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black z-[60] hidden flex-col items-center justify-center gap-8 text-white text-xl font-bold uppercase tracking-widest">
+        <button class="absolute top-6 right-6" onclick="toggleMenu()"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <a href="#" onclick="showPage('home'); toggleMenu()">Home</a>
+        <a href="#" onclick="showPage('about'); toggleMenu()">About</a>
+        <a href="#" onclick="showPage('services'); toggleMenu()">Services</a>
+        <a href="#" onclick="showPage('portfolio'); toggleMenu()">Portfolio</a>
+        <a href="#" onclick="showPage('reviews'); toggleMenu()">Reviews</a>
+        <a href="#" onclick="showPage('contact'); toggleMenu()">Contact</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-20">
+
+        <!-- 1. HOME -->
+        <section id="home" class="page-section active">
+            <div class="hero-section flex items-center justify-center text-center text-white px-4">
+                <div class="max-w-5xl">
+                    <span class="inline-block px-4 py-1 border border-[#d4af37] text-[#d4af37] text-xs font-bold tracking-[0.4em] uppercase mb-6">Birmingham's Premium Joinery</span>
+                    <h1 class="text-6xl md:text-8xl mb-8 leading-tight">Luxury Kitchen & Bedroom Wardrobes</h1>
+                    <p class="text-lg md:text-2xl mb-10 font-light tracking-wide max-w-3xl mx-auto opacity-90">Precision craftsmanship. Clean finishes. Built for modern UK living by Master Craftsmen.</p>
+                    <div class="flex flex-col md:flex-row gap-6 justify-center">
+                        <button onclick="showPage('contact')" class="bg-[#d4af37] text-black px-12 py-5 font-bold uppercase tracking-widest hover:bg-white transition-all shadow-xl">Start Your Project</button>
+                        <button onclick="showPage('portfolio')" class="bg-transparent border-2 border-white px-12 py-5 font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all">Browse Gallery</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Preview with FIXED IMAGES -->
+            <div class="py-24 px-6 max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <!-- Kitchen -->
+                    <div class="card-hover bg-white p-3 border border-gray-100 cursor-pointer" onclick="showPage('services')">
+                        <div class="image-zoom h-72 mb-6">
+                            <img src="https://images.unsplash.com/photo-1556912177-f547c12dd0ee?auto=format&fit=crop&q=80&w=800" alt="Kitchen">
+                        </div>
+                        <h3 class="text-2xl mb-2 px-2">Kitchen Wardrobes</h3>
+                        <p class="text-sm text-gray-500 px-2 pb-4 italic">Modern storage solutions.</p>
+                    </div>
+                    <!-- Bedroom -->
+                    <div class="card-hover bg-white p-3 border border-gray-100 cursor-pointer" onclick="showPage('services')">
+                        <div class="image-zoom h-72 mb-6">
+                            <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&q=80&w=800" alt="Bedroom">
+                        </div>
+                        <h3 class="text-2xl mb-2 px-2">Bedroom Suites</h3>
+                        <p class="text-sm text-gray-500 px-2 pb-4 italic">Bespoke luxury closets.</p>
+                    </div>
+                    <!-- FIXED IMAGE: Repair & Fixing -->
+                    <div class="card-hover bg-white p-3 border border-gray-100 cursor-pointer" onclick="showPage('services')">
+                        <div class="image-zoom h-72 mb-6">
+                            <img src="https://images.unsplash.com/photo-1581141849291-1125c7b692b5?auto=format&fit=crop&q=80&w=800" alt="Repair and Fixing">
+                        </div>
+                        <h3 class="text-2xl mb-2 px-2">Repair & Fixing</h3>
+                        <p class="text-sm text-gray-500 px-2 pb-4 italic">Restoring perfection.</p>
+                    </div>
+                    <!-- Custom -->
+                    <div class="card-hover bg-white p-3 border border-gray-100 cursor-pointer" onclick="showPage('services')">
+                        <div class="image-zoom h-72 mb-6">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800" alt="Custom">
+                        </div>
+                        <h3 class="text-2xl mb-2 px-2">Custom Built</h3>
+                        <p class="text-sm text-gray-500 px-2 pb-4 italic">Unique to your home.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT (Removed Founder Images) -->
+        <section id="about" class="page-section py-24">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-20 items-center mb-24">
+                    <!-- FIXED IMAGE: Workmanship -->
+                    <div class="image-zoom shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=1200" alt="Quality Workmanship" class="rounded-lg">
+                    </div>
+                    <div>
+                        <h2 class="text-5xl mb-8 leading-tight">Master Craftsmanship in the Heart of Birmingham</h2>
+                        <p class="text-gray-600 text-lg leading-relaxed mb-8">AZA Kitchen and Bedroom Wardrobes represents the pinnacle of fitted furniture. Our team brings decades of combined experience in joinery, ensuring that every hinge, handle, and panel is installed with surgical precision.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <i data-lucide="check" class="text-[#d4af37]"></i>
+                                <span class="font-bold uppercase tracking-widest text-sm">Clean & Tidy Work Site Guaranteed</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i data-lucide="check" class="text-[#d4af37]"></i>
+                                <span class="font-bold uppercase tracking-widest text-sm">Premium UK Sourced Materials</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center bg-white py-16 px-8 border-y border-gray-100">
+                    <h3 class="text-3xl mb-12">Our Core Leadership</h3>
+                    <div class="grid md:grid-cols-3 gap-12">
+                        <div class="p-8 border-r border-gray-100 last:border-0">
+                            <h4 class="text-2xl font-bold text-black mb-1">Abu Zaid</h4>
+                            <p class="text-[#d4af37] font-bold uppercase text-xs tracking-widest">Owner & Master Joiner</p>
+                        </div>
+                        <div class="p-8 border-r border-gray-100 last:border-0">
+                            <h4 class="text-2xl font-bold text-black mb-1">Safrza ur Rehman</h4>
+                            <p class="text-[#d4af37] font-bold uppercase text-xs tracking-widest">Co-Founder</p>
+                        </div>
+                        <div class="p-8">
+                            <h4 class="text-2xl font-bold text-black mb-1">Ady</h4>
+                            <p class="text-[#d4af37] font-bold uppercase text-xs tracking-widest">Co-Founder & Lead Design</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVICES (FIXED IMAGES) -->
+        <section id="services" class="page-section py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 space-y-32">
+                <div class="flex flex-col md:flex-row items-center gap-20">
+                    <div class="md:w-1/2 image-zoom h-[500px]">
+                        <img src="https://images.unsplash.com/photo-1556912177-f547c12dd0ee?auto=format&fit=crop&q=80&w=1000" class="h-full object-cover rounded-sm">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-4xl mb-6">Kitchen Installations</h2>
+                        <p class="text-gray-600 mb-8 text-lg">From minimalist handleless designs to traditional shaker styles, we install kitchen wardrobes that maximize utility while defining elegance. Our installs feature premium soft-close hardware as standard.</p>
+                        <button onclick="showPage('contact')" class="text-black font-bold border-b-2 border-[#d4af37] pb-1 hover:text-[#d4af37] transition-all">Request a Design Quote →</button>
+                    </div>
+                </div>
+                <!-- FIXED IMAGE: Repair Section -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-20">
+                    <div class="md:w-1/2 image-zoom h-[500px]">
+                        <img src="https://images.unsplash.com/photo-1581141849291-1125c7b692b5?auto=format&fit=crop&q=80&w=1000" class="h-full object-cover rounded-sm">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-4xl mb-6">Wardrobe Repair & Fixing</h2>
+                        <p class="text-gray-600 mb-8 text-lg">Broken hinges? Misaligned sliding doors? We provide professional restoration services to make your existing wardrobes feel brand new again. We use heavy-duty hardware to ensure longevity.</p>
+                        <button onclick="showPage('contact')" class="text-black font-bold border-b-2 border-[#d4af37] pb-1 hover:text-[#d4af37] transition-all">Book a Repair →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PORTFOLIO (FIXED IMAGES) -->
+        <section id="portfolio" class="page-section py-24 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl mb-4">Our Gallery</h2>
+                <div class="w-24 h-1 bg-[#d4af37] mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden h-[450px]">
+                    <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white border border-white px-6 py-2 uppercase text-xs tracking-widest">Master Bedroom</span>
+                    </div>
+                </div>
+                <!-- FIXED IMAGE: Executive Kitchen -->
+                <div class="group relative overflow-hidden h-[450px]">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white border border-white px-6 py-2 uppercase text-xs tracking-widest">Executive Kitchen</span>
+                    </div>
+                </div>
+                <!-- FIXED IMAGE: Classic Wood Wardrobe -->
+                <div class="group relative overflow-hidden h-[450px]">
+                    <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white border border-white px-6 py-2 uppercase text-xs tracking-widest">Classic Wood Wardrobe</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. REVIEWS (Extended) -->
+        <section id="reviews" class="page-section py-24 bg-white px-6">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-5xl text-center mb-16">Trusted by 100+ Homeowners</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-10 border border-gray-100 card-hover bg-[#f9f9f7]">
+                        <div class="flex text-[#d4af37] mb-4"><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i></div>
+                        <p class="italic text-gray-700 mb-6">"Abu Zaid is a perfectionist. Our new fitted wardrobes in Solihull are stunning. The finish is flawless."</p>
+                        <span class="font-bold">— Mr. Thompson</span>
+                    </div>
+                    <div class="p-10 border border-gray-100 card-hover bg-[#f9f9f7]">
+                        <div class="flex text-[#d4af37] mb-4"><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i></div>
+                        <p class="italic text-gray-700 mb-6">"Fast, clean, and professional. They fixed our broken kitchen cabinets in just a few hours. Excellent service."</p>
+                        <span class="font-bold">— Mrs. Khan, Birmingham</span>
+                    </div>
+                    <div class="p-10 border border-gray-100 card-hover bg-[#f9f9f7]">
+                        <div class="flex text-[#d4af37] mb-4"><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i></div>
+                        <p class="italic text-gray-700 mb-6">"The only team I'd trust with bespoke wood work. Ady's design eye is incredible."</p>
+                        <span class="font-bold">— James L.</span>
+                    </div>
+                    <!-- New Reviews -->
+                    <div class="p-10 border border-gray-100 card-hover bg-[#f9f9f7]">
+                        <div class="flex text-[#d4af37] mb-4"><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i></div>
+                        <p class="italic text-gray-700 mb-6">"Superb experience from start to finish. The quality of the wood is clearly superior to the big brands."</p>
+                        <span class="font-bold">— Dr. Aris</span>
+                    </div>
+                    <div class="p-10 border border-gray-100 card-hover bg-[#f9f9f7]">
+                        <div class="flex text-[#d4af37] mb-4"><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i></div>
+                        <p class="italic text-gray-700 mb-6">"Had our utility room fitted out by AZA. Very impressed with Safrza's coordination and the overall speed."</p>
+                        <span class="font-bold">— Robert S.</span>
+                    </div>
+                    <div class="p-10 border border-gray-100 card-hover bg-[#f9f9f7]">
+                        <div class="flex text-[#d4af37] mb-4"><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i><i data-lucide="star" class="fill-current w-4"></i></div>
+                        <p class="italic text-gray-700 mb-6">"They arrived on time and left the house spotless. The wardrobes are literally the best part of our home now."</p>
+                        <span class="font-bold">— Claire Higgins</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT -->
+        <section id="contact" class="page-section py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-6xl mb-8">Get In Touch</h2>
+                    <p class="text-xl text-gray-600 mb-12">Visit our Instagram or call us directly to book a free site survey in Birmingham.</p>
+                    <div class="space-y-8">
+                        <div class="flex items-center gap-6">
+                            <i data-lucide="phone" class="text-[#d4af37] w-8 h-8"></i>
+                            <div><p class="text-xs uppercase font-bold text-gray-400">Call Now</p><p class="text-2xl font-bold">07883758995</p></div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <i data-lucide="mail" class="text-[#d4af37] w-8 h-8"></i>
+                            <div><p class="text-xs uppercase font-bold text-gray-400">Email</p><p class="text-xl font-bold">adrianhamzaasalm9@gmail.com</p></div>
+                        </div>
+                        <a href="https://www.instagram.com/abuzaid_2222/reels/" target="_blank" class="flex items-center gap-6 group">
+                            <i data-lucide="instagram" class="text-[#d4af37] w-8 h-8 group-hover:scale-110 transition-transform"></i>
+                            <div><p class="text-xs uppercase font-bold text-gray-400">Instagram</p><p class="text-xl font-bold group-hover:text-[#d4af37]">@abuzaid_2222</p></div>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white p-12 shadow-2xl">
+                    <form class="space-y-6">
+                        <input type="text" placeholder="Your Name" class="w-full border-b border-gray-300 py-4 outline-none focus:border-[#d4af37]">
+                        <input type="email" placeholder="Email Address" class="w-full border-b border-gray-300 py-4 outline-none focus:border-[#d4af37]">
+                        <textarea placeholder="Tell us about your project" rows="4" class="w-full border-b border-gray-300 py-4 outline-none focus:border-[#d4af37]"></textarea>
+                        <button class="w-full bg-black text-white py-5 font-bold uppercase tracking-widest hover:bg-[#d4af37] transition-all">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+            <div class="flex flex-col items-center mb-8">
+                <span class="text-4xl font-black italic tracking-tighter">AZA</span>
+                <span class="text-[10px] uppercase tracking-[0.4em] text-[#d4af37]">Kitchen & Wardrobes</span>
+            </div>
+            <p class="text-gray-500 text-sm max-w-lg mb-8 uppercase tracking-widest">Premium Fitted Interiors • Birmingham, UK</p>
+            
+            <div class="w-full border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest">© 2024 AZA Kitchen and Bedroom Wardrobes.</p>
+                <a href="https://nawab0204.github.io/Botlytics/" target="_blank" class="credit-link text-xs uppercase tracking-[0.2em]">
+                    Made by Muhammad Ali Husnain Nawab
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function showPage(pageId) {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const target = document.getElementById(pageId);
+            if(target) target.classList.add('active');
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMenu);
+    </script>
+</body>
+</html>
